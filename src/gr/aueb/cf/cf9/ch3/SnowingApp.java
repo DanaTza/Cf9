@@ -1,0 +1,27 @@
+package gr.aueb.cf.cf9.ch3;
+
+import java.util.Scanner;
+
+/**
+ * the user inserts the temperature in Celsius , and the booblean status of isRaining
+ * variable and calculates if it is snowing or not. if it is raining and the temperature
+ * is below 0, it is snowing.
+ */
+
+public class SnowingApp {
+    public static void main(String[] args) {
+        Scanner scanner = new Scanner(System.in);
+        int temperature = 0;
+        boolean isRaining = false;
+        boolean isSnowing = false;
+
+        System.out.println("Please enter if it's raining (true/false) ");
+        isRaining = scanner.nextBoolean();
+        System.out.println("Please enter the temperature");
+        temperature = scanner.nextInt();
+
+        isSnowing = isRaining && (temperature < 0 );  // short-circuit operator
+
+        System.out.println("Is Snowing: " + isSnowing);
+    }
+}
